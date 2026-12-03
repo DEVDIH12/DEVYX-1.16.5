@@ -117,7 +117,8 @@ experimental:
 
 DEVYX counts your physical cores and keeps one free (*core budget* = cores - 1). A profile shares that budget between
 **chunk threads** (Paper's async chunk loading and the world generation pool) and **helper threads** (used only by the
-crowd helper). A count set in `paper.yml` (`settings.async-chunks.threads`) always wins.
+crowd helper). A count set in `paper.yml` (`settings.async-chunks.threads`) always wins,
+and `-Dpaper.maxChunkThreads` is never exceeded.
 
 Example for a processor with 6 cores:
 
@@ -157,10 +158,11 @@ oddly.
 
 ## Tests
 
-On Windows 10, Intel Core i5-8500, Java 8:
+Checked for 0.3.1 on Windows 10, Java 8: 26 unit tests, server start with all `/devyx` commands, and the fixes listed
+in the release notes.
 
-- 24 unit tests (settings, thread budgets, first-start values, update check, tick statistics): all passed
-- Server start, all 12 `/devyx` commands, `/tps` and a clean stop
+Checked for 0.3.0 on Windows 10, Intel Core i5-8500, Java 8, and not repeated for 0.3.1:
+
 - All 6 profiles, and a count set in `paper.yml`: thread counts as expected
 - A first start: view distance 8, and 6 when the server sees two processors
 - A crowd of 2,000 test cows, checked against the normal lookup: no errors
